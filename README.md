@@ -15,32 +15,36 @@ Result: Move head → entire soundscape rotates around you!
 
 How to Run the Pipeline
 bash
-# Terminal 1: Face tracking (your webcam)
+Terminal 1: Face tracking (your webcam)
 python3 face_tracker.py
 
-# Terminal 2: Spatial controller (head → DSP params)  
+Terminal 2: Spatial controller (head → DSP params)  
 python3 spatial_audio_controller.py
 
-# Terminal 3: 3D AUDIO ENGINE (hear the magic!)
+Terminal 3: 3D AUDIO ENGINE (hear the magic!)
 python3 dsp_engine.py
-🎉 Move your head! You should hear the jungle rotate around you instantly.
 
-📁 File Structure
-System_design_Task_karma_electric
-├── person_tracking
-    |──── camera.py  # OpenCV webcam → listener_state.json
-    |──── camera_test.py  # test_image → listener_state.json
-    |──── input_image.jpeg  # input image for testing
-    |──── out_image.jpg  # image generated /outputs with location and orientation
-├── spatial_audio_controller
-    |────inputs.json  # inputs to spatial audio controller file
-    |────spatial_audio_controller.py  # listener_state.json → dsp_parameters.json  
-├── dsp_controller          
-    |────dsp_engine.py  # dsp_parameters.json → 3D AUDIO
-    |────bird.wav  # input audio recoding
-    |────stream.wac  #input audio recording
-├── README.md              # You're reading it!
-└── requirements.txt      # pip install -r
+Project Structure
+System_design_Task_karma_electric/
+├── person_tracking/
+│ ├── camera.py # OpenCV webcam → listener_state.json
+│ ├── camera_test.py # test_image → listener_state.json
+│ ├── input_image.jpeg # input image for testing
+│ └── out_image.jpg # output image with location & orientation
+│
+├── spatial_audio_controller/
+│ ├── inputs.json # inputs to spatial audio controller
+│ └── spatial_audio_controller.py
+│ # listener_state.json → dsp_parameters.json
+│
+├── dsp_controller/
+│ ├── dsp_engine.py # dsp_parameters.json → 3D audio
+│ ├── bird.wav # input audio recording
+│ └── stream.wac # input audio recording
+│
+├── README.md # project documentation
+└── requirements.txt # pip install -r requirements.txt
+
 🎛️ How the Magic Works
 1. Face Tracking (face_tracker.py)
 Webcam → OpenCV Haar Cascades → x,y,θ (yaw) → /tmp/listener_state.json
