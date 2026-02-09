@@ -4,21 +4,14 @@ Real-time 3D audio system that tracks your head movements and makes you feel lik
 
 Move your head left/right → birds fly around you, tigers growl behind you, streams flow ahead. Built for an engineering assignment but good enough for a real demo.
 
-🎯 What It Does
+ What It Does
 [Your Face] ← Camera tracks head → Spatial Controller → DSP Engine → [2 Speakers]
                               ↓
-                         3D AUDIO MAGIC ✨
+                         3D AUDIO MAGIC 
 Face tracking: OpenCV detects your face position + yaw angle (<10ms latency)
 Spatial controller: Converts head position → ITD/ILD/HRTF parameters
 DSP engine: Real-time audio processing with physics-based 3D effects
 Result: Move head → entire soundscape rotates around you!
-
-🎧 Live Demo Sounds
-🐦 Birds flutter 45° left → move to center when you turn right
-🌊 Stream stays centered ahead as you rotate
-🐅 Tiger growls 75° right/behind with heavy distance reverb
-🦋 Insects buzz close to your right ear
-
 
 How to Run the Pipeline
 bash
